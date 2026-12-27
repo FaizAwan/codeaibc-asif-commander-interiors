@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:,">
+<title>COMMANDER INTERIORS — Commander City</title>
+<meta name="description" content="Premium interior design studio concept for Commander City. Living rooms, bedrooms, kitchens and baths.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0d0b09;--panel:#171310;--ink:#f4ead9;--mut:#b8a88f;--brass:#c9a15a;--brass2:#e8c987;--line:rgba(201,161,90,.28);--accent:#c9a15a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,sans-serif;overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+img{display:block;max-width:100%}
+button,input,select,textarea{font:inherit;min-height:44px}
+a{color:inherit}
+.serif{font-family:"Cormorant Garamond",Georgia,serif}
+.top{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:12px;padding:14px clamp(16px,4vw,44px);background:linear-gradient(180deg,rgba(10,8,6,.82),transparent)}
+.logo{font-weight:800;letter-spacing:.22em;font-size:13px}
+.logo span{color:var(--brass2)}
+.demo{font-size:10px;font-weight:800;letter-spacing:.18em;border:1px solid var(--line);color:var(--brass2);padding:5px 9px;border-radius:999px;background:rgba(0,0,0,.35)}
+.top nav{margin-left:auto;display:flex;gap:6px;align-items:center}
+.top nav a{text-decoration:none;font-size:13px;font-weight:700;padding:10px 12px;border-radius:999px}
+.top nav a:hover{background:rgba(255,255,255,.08)}
+.cta{background:var(--brass);color:#1a1206!important}
+@media(max-width:640px){.top nav a:not(.cta){display:none}.logo{font-size:11px}}
+/* pinned dive hero */
+.hero{height:340vh;position:relative}
+.sticky{position:sticky;top:0;height:100svh;overflow:hidden}
+.hero-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 58%;will-change:transform;transform:scale(1.12)}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,transparent 30%,rgba(5,4,3,.55) 88%),linear-gradient(180deg,rgba(5,4,3,.45),transparent 30%,transparent 55%,rgba(5,4,3,.88))}
+.giant{position:absolute;left:50%;top:16%;transform:translateX(-50%);text-align:center;width:100%;pointer-events:none;will-change:transform,opacity}
+.giant small{display:block;letter-spacing:.55em;font-size:clamp(11px,2.4vw,16px);font-weight:800;color:var(--brass2);text-indent:.55em}
+.giant h1{font-size:clamp(52px,13.5vw,190px);line-height:.88;font-weight:600;letter-spacing:.02em;text-shadow:0 18px 60px rgba(0,0,0,.65)}
+.giant h1 em{font-style:italic;color:var(--brass2)}
+.hero-cap{position:absolute;left:50%;bottom:15%;transform:translateX(-50%);width:min(680px,90vw);text-align:center;will-change:opacity,transform}
+.hero-cap p{font-size:clamp(22px,4.6vw,38px);line-height:1.15;font-weight:500}
+.hero-cap span{display:block;margin-top:10px;color:var(--mut);font-size:14px;line-height:1.5;font-family:Manrope}
+.scrollcue{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);font-size:11px;letter-spacing:.35em;font-weight:800;color:var(--brass2);text-align:center}
+.scrollcue i{display:block;width:1px;height:42px;background:linear-gradient(var(--brass),transparent);margin:8px auto 0;animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.3);transform-origin:top}55%{transform:scaleY(1)}100%{transform:scaleY(.3);transform-origin:top}}
+.progress{position:absolute;left:0;bottom:0;height:3px;background:var(--brass);width:0}
+.phase{position:absolute;right:clamp(14px,4vw,40px);top:50%;transform:translateY(-50%);writing-mode:vertical-rl;letter-spacing:.4em;font-size:10px;font-weight:800;color:rgba(244,234,217,.75)}
+/* marquee */
+.marquee{border-block:1px solid var(--line);padding:16px 0;overflow:hidden;white-space:nowrap;background:#100d0a}
+.marquee div{display:inline-block;animation:slide 26s linear infinite;font-family:"Cormorant Garamond",serif;font-size:26px;letter-spacing:.08em}
+.marquee b{color:var(--brass);font-weight:500;padding:0 18px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:clamp(64px,10vw,120px) clamp(18px,5vw,64px);max-width:1320px;margin:auto}
+.kick{letter-spacing:.4em;font-size:11px;font-weight:800;color:var(--brass);text-transform:uppercase}
+h2{font-family:"Cormorant Garamond",serif;font-size:clamp(40px,7vw,78px);font-weight:600;line-height:.98;margin:14px 0 14px}
+h2 em{color:var(--brass2);font-style:italic}
+.lede{color:var(--mut);max-width:620px;line-height:1.7;font-size:16px}
+/* rooms */
+.room{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,56px);align-items:center;margin-top:clamp(44px,7vw,84px)}
+.room:nth-child(even of .room){direction:rtl}.room:nth-child(even of .room)>*{direction:ltr}
+.frame{overflow:hidden;border-radius:6px;aspect-ratio:4/3;position:relative;box-shadow:0 30px 80px rgba(0,0,0,.5)}
+.frame.tall{aspect-ratio:3/3.4}
+.frame img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.frame::after{content:"";position:absolute;inset:14px;border:1px solid rgba(244,234,217,.35);pointer-events:none}
+.num{font-family:"Cormorant Garamond",serif;font-size:64px;color:transparent;-webkit-text-stroke:1px var(--brass);line-height:1}
+.room h3{font-family:"Cormorant Garamond",serif;font-size:clamp(34px,5vw,54px);font-weight:600;margin:8px 0}
+.room p{color:var(--mut);line-height:1.75}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.tags span{border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12px;font-weight:700;color:var(--brass2)}
+.pick{background:none;border:1px solid var(--brass);color:var(--brass2);padding:12px 20px;border-radius:999px;font-weight:800;cursor:pointer}
+.pick:hover,.pick.on{background:var(--brass);color:#1a1206}
+@media(max-width:760px){.room{grid-template-columns:1fr}.frame{aspect-ratio:4/4.6}.frame img{object-position:center}}
+/* palette studio */
+.studio{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:clamp(22px,4vw,44px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(22px,4vw,48px);margin-top:40px}
+@media(max-width:760px){.studio{grid-template-columns:1fr}}
+.pal{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}
+.pal button{background:#0d0b09;border:1px solid var(--line);color:var(--ink);border-radius:10px;padding:12px;cursor:pointer;text-align:left;min-width:128px}
+.pal button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.sw{display:flex;margin-bottom:9px}.sw i{width:26px;height:26px;border-radius:50%;border:2px solid #0d0b09;margin-left:-8px}.sw i:first-child{margin:0}
+.pal b{font-size:13px}
+.preview{position:relative;overflow:hidden;border-radius:8px;min-height:320px}
+.preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:filter .6s}
+.preview .tint{position:absolute;inset:0;background:var(--accent);mix-blend-mode:overlay;opacity:.28;transition:background .6s}
+.preview figcaption{position:absolute;left:16px;bottom:14px;right:16px;background:rgba(8,6,4,.72);backdrop-filter:blur(8px);padding:14px 16px;border-radius:8px;line-height:1.55;font-size:14px}
+.preview figcaption b{color:var(--brass2)}
+/* portfolio */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin:28px 0}
+.filters button{background:none;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:10px 18px;font-weight:800;cursor:pointer}
+.filters button.on{background:var(--brass);color:#1a1206;border-color:var(--brass)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+@media(max-width:860px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:520px){.grid{grid-template-columns:1fr}}
+.card{position:relative;overflow:hidden;border-radius:8px;aspect-ratio:4/3.2;cursor:pointer;border:0;padding:0;text-align:left;color:#fff}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover img,.card:focus-visible img{transform:scale(1.09)}
+.card figcaption{position:absolute;inset:auto 0 0;padding:44px 18px 16px;background:linear-gradient(transparent,rgba(5,4,3,.88))}
+.card b{font-family:"Cormorant Garamond",serif;font-size:27px;font-weight:600;display:block}
+.card span{font-size:12px;letter-spacing:.22em;color:var(--brass2);font-weight:800}
+.card.hide{display:none}
+/* process + packages */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.steps{grid-template-columns:1fr}}
+.step{border-top:1px solid var(--brass);padding-top:18px}
+.step b{font-family:"Cormorant Garamond",serif;font-size:30px;font-weight:600;display:block;margin:6px 0}
+.step p{color:var(--mut);line-height:1.65;font-size:14px}
+.step i{color:var(--brass);font-style:normal;font-weight:800;letter-spacing:.25em;font-size:11px}
+.packs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+@media(max-width:860px){.packs{grid-template-columns:1fr}}
+.pack{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:28px}
+.pack.hot{border-color:var(--brass);background:linear-gradient(180deg,#241b10,#171310)}
+.pack h3{font-family:"Cormorant Garamond",serif;font-size:32px;font-weight:600}
+.price{font-size:26px;font-weight:800;color:var(--brass2);margin:12px 0 4px}
+.pack small{color:var(--mut)}
+.pack ul{list-style:none;padding:0;margin:18px 0;color:var(--mut);line-height:2;font-size:14px}
+.pack li::before{content:"— ";color:var(--brass)}
+.pack button{width:100%;background:none;border:1px solid var(--brass);color:var(--brass2);border-radius:999px;font-weight:800;cursor:pointer;padding:12px}
+.pack button:hover{background:var(--brass);color:#1a1206}
+/* enquiry */
+.enquiry{background:linear-gradient(180deg,#171310,#0d0b09);border:1px solid var(--line);border-radius:12px;padding:clamp(24px,5vw,52px);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,5vw,56px)}
+@media(max-width:860px){.enquiry{grid-template-columns:1fr}}
+form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:560px){form{grid-template-columns:1fr}}
+label{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--mut);display:grid;gap:7px;text-transform:uppercase}
+input,select,textarea{background:#0d0b09;border:1px solid var(--line);border-radius:8px;color:var(--ink);padding:13px 14px;width:100%;text-transform:none;letter-spacing:0;font-size:16px}
+textarea{min-height:96px;resize:vertical}
+.full{grid-column:1/-1}
+.send{background:var(--brass);color:#1a1206;border:0;border-radius:999px;padding:16px;font-weight:800;cursor:pointer;font-size:16px}
+.result{display:none;background:#0d0b09;border:1px dashed var(--brass);border-radius:10px;padding:18px;line-height:1.7;white-space:pre-wrap;font-size:14px}
+.result.show{display:block}
+.copy{margin-top:12px;background:none;border:1px solid var(--brass);color:var(--brass2);border-radius:999px;padding:11px 18px;font-weight:800;cursor:pointer}
+footer{padding:44px clamp(18px,5vw,64px) 70px;border-top:1px solid var(--line);display:flex;gap:16px;flex-wrap:wrap;align-items:center;color:var(--mut);font-size:13px}
+footer .logo{color:var(--ink)}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="logo">COMMANDER <span>INTERIORS</span></div>
+  <span class="demo">DEMO</span>
+  <nav><a href="#rooms">Rooms</a><a href="#portfolio">Portfolio</a><a href="#packages">Packages</a><a class="cta" href="#enquire">Enquire</a></nav>
+</header>
+
+<div class="hero" id="hero">
+  <div class="sticky">
+    <img class="hero-img" id="heroImg" src="__IMG0__" alt="Luxury marble living room with tan leather sofa and brass lighting" fetchpriority="high">
+    <div class="shade"></div>
+    <div class="giant" id="giant"><small>COMMANDER CITY</small><h1>INTER<em>IORS</em></h1></div>
+    <div class="hero-cap serif" id="cap1"><p>Ghar sirf banta nahi,<br><em>mehsoos</em> hota hai.</p><span>A premium interior studio concept for Commander City homes — scroll, and walk inside.</span></div>
+    <div class="hero-cap serif" id="cap2" style="opacity:0"><p>Marble. Walnut. Brass.<br>Warm light, har corner mein.</p><span>Living rooms, bedrooms, kitchens &amp; baths — designed room by room.</span></div>
+    <div class="phase" id="phase">01 — THE ENTRANCE</div>
+    <div class="scrollcue" id="cue">SCROLL<i></i></div>
+    <div class="progress" id="bar"></div>
+  </div>
+</div>
+
+<div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+<section id="rooms">
+  <p class="kick">The Walkthrough</p>
+  <h2>Har kamra,<br>ek <em>kahani.</em></h2>
+  <p class="lede">Scroll through the home the way a guest would walk it. Tap any room to add it to your enquiry below.</p>
+
+  <article class="room reveal">
+    <div class="frame"><img data-para src="__IMG0__" alt="Marble living room with leather sofa" loading="lazy"></div>
+    <div><div class="num">01</div><h3>The Living Room</h3><p>Book-matched marble, a low stone table, tan leather and brass sconces. The room where Commander City evenings begin — chai, mehman, aur lambi baatein.</p>
+    <div class="tags"><span>Marble feature wall</span><span>Layered lighting</span><span>Custom sofa</span></div>
+    <button class="pick" data-room="Living Room">Design my living room →</button></div>
+  </article>
+
+  <article class="room reveal">
+    <div class="frame"><img data-para src="__IMG1__" alt="Warm luxury bedroom with gold accents and cove lighting" loading="lazy"></div>
+    <div><div class="num">02</div><h3>The Bedroom</h3><p>Cove-lit ceilings, walnut panelling and a bed that glows from beneath. Hotel wali neend, apne hi ghar mein — every single night.</p>
+    <div class="tags"><span>Cove lighting</span><span>Walnut wardrobe</span><span>Upholstered headboard</span></div>
+    <button class="pick" data-room="Bedroom">Design my bedroom →</button></div>
+  </article>
+
+  <article class="room reveal">
+    <div class="frame"><img data-para src="__IMG2__" alt="Marble island kitchen with brass pendant lights" loading="lazy"></div>
+    <div><div class="num">03</div><h3>The Kitchen</h3><p>A waterfall marble island, brass pendants and open shelves that glow. Yahan khana bhi banta hai, aur mehfil bhi jamti hai.</p>
+    <div class="tags"><span>Waterfall island</span><span>Brass pendants</span><span>Soft-close cabinetry</span></div>
+    <button class="pick" data-room="Kitchen">Design my kitchen →</button></div>
+  </article>
+
+  <article class="room reveal">
+    <div class="frame tall"><img data-para src="__IMG3__" alt="Marble bathroom with freestanding stone bathtub" loading="lazy"></div>
+    <div><div class="num">04</div><h3>The Bath</h3><p>Veined marble walls, a carved stone tub and brushed-brass fittings. Din bhar ki thakan, yahan utarti hai.</p>
+    <div class="tags"><span>Stone tub</span><span>Marble cladding</span><span>Brass fittings</span></div>
+    <button class="pick" data-room="Bathroom">Design my bath →</button></div>
+  </article>
+</section>
+
+<section>
+  <p class="kick">Style Studio</p>
+  <h2>Apna <em>mood</em> chuno.</h2>
+  <p class="lede">Three signature palettes. Tap one — the room, and your enquiry, change with it.</p>
+  <div class="studio reveal">
+    <div>
+      <div class="pal" id="palettes"></div>
+      <p class="lede" id="palText"></p>
+    </div>
+    <figure class="preview">
+      <img id="palImg" src="__IMG0__" alt="Living room preview in the selected palette" loading="lazy">
+      <div class="tint"></div>
+      <figcaption id="palCap"></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="portfolio">
+  <p class="kick">Portfolio</p>
+  <h2>Kaam bolta hai,<br><em>hum nahi.</em></h2>
+  <p class="lede">Concept portfolio for this demo studio. Filter by room, tap a project to enquire about a similar look.</p>
+  <div class="filters" id="filters"></div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section>
+  <p class="kick">The Process</p>
+  <h2>Khali plot se<br><em>ghar</em> tak.</h2>
+  <div class="steps">
+    <div class="step reveal"><i>STEP 01</i><b>Site Visit</b><p>Hum aapke ghar aate hain, measurements lete hain, aur aapki pasand sunte hain — chai hamari taraf se.</p></div>
+    <div class="step reveal"><i>STEP 02</i><b>3D Design</b><p>Har kamra pehle screen par banta hai. Rang, furniture, roshni — sab pehle dekh lo, phir faisla karo.</p></div>
+    <div class="step reveal"><i>STEP 03</i><b>Materials</b><p>Marble, walnut, brass — samples haath mein pakad kar choose karo, photo par nahi.</p></div>
+    <div class="step reveal"><i>STEP 04</i><b>Handover</b><p>Cleaning, styling aur final walkthrough ke baad chaabi aapki. Bas shift ho jao.</p></div>
+  </div>
+</section>
+
+<section id="packages">
+  <p class="kick">Packages · Demo Prices</p>
+  <h2>Budget ke hisaab se,<br><em>shaan</em> ke saath.</h2>
+  <div class="packs" id="packs"></div>
+  <p class="lede" style="margin-top:18px;font-size:13px">Demo prices for this concept site — final quote hamesha site visit ke baad milta hai.</p>
+</section>
+
+<section id="enquire">
+  <div class="enquiry reveal">
+    <div>
+      <p class="kick">Enquiry · Demo</p>
+      <h2>Apna ghar<br><em>shuru</em> karo.</h2>
+      <p class="lede">Ye demo enquiry hai — form bharo, hum aapke liye ek ready brief bana denge jo aap copy karke kahin bhi bhej sakte ho. Kuch bhi automatically send nahi hota.</p>
+      <div class="tags" style="margin-top:22px"><span>Commander City</span><span>Karachi</span><span>Site visit pehle</span></div>
+    </div>
+    <div>
+      <form id="form">
+        <label>Your name<input name="name" required placeholder="e.g. Ahmed Raza" autocomplete="name"></label>
+        <label>Phone (optional)<input name="phone" placeholder="03XX-XXXXXXX" autocomplete="tel"></label>
+        <label>Home type<select name="home"><option>Flat / Apartment</option><option>House — 120 sq yd</option><option>House — 240 sq yd</option><option>House — 500+ sq yd</option><option>Villa / Penthouse</option><option>Office / Commercial</option></select></label>
+        <label>Room<select name="room" id="roomSel"><option>Full Home</option><option>Living Room</option><option>Bedroom</option><option>Kitchen</option><option>Bathroom</option></select></label>
+        <label>Style palette<select name="style" id="styleSel"></select></label>
+        <label>Package<select name="pack" id="packSel"></select></label>
+        <label class="full">Budget range<select name="budget"><option>Under Rs 10 lakh</option><option>Rs 10–25 lakh</option><option>Rs 25–50 lakh</option><option>Rs 50 lakh+</option><option>Abhi sirf idea chahiye</option></select></label>
+        <label class="full">Anything we should know?<textarea name="msg" placeholder="e.g. Drawing room mein marble wall chahiye, aur TV unit bhi…"></textarea></label>
+        <button class="send full" type="submit">Create my demo brief →</button>
+      </form>
+      <div class="result" id="result" role="status"></div>
+      <button class="copy" id="copyBtn" hidden>Copy brief</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="logo">COMMANDER <span style="color:var(--brass2)">INTERIORS</span></div>
+  <span>Commander City · Karachi</span>
+  <span style="margin-left:auto">Demo concept site — prices &amp; portfolio are illustrative.</span>
+</footer>
+
+<script>
+var $=function(s){return document.querySelector(s)},$$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+var reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* marquee */
+var words=['MARBLE','WALNUT','BRASS','WARM LIGHT','COMMANDER CITY','LIVING','BEDROOM','KITCHEN','BATH'];
+var seq=words.map(function(w){return w+'<b>✦</b>'}).join('');
+$('#mq').innerHTML=seq+seq;
+
+/* pinned dive */
+var hero=$('#hero'),img=$('#heroImg'),giant=$('#giant'),cap1=$('#cap1'),cap2=$('#cap2'),bar=$('#bar'),cue=$('#cue'),phase=$('#phase');
+var paras=$$('[data-para]');
+function clamp(v){return Math.max(0,Math.min(1,v))}
+function tick(){
+  var r=hero.getBoundingClientRect(),total=hero.offsetHeight-innerHeight;
+  var p=clamp(-r.top/total);
+  if(!reduced){
+    var s=1.12+p*1.9;
+    img.style.transform='scale('+s+') translateY('+(p*4)+'%)';
+    giant.style.transform='translateX(-50%) translateY('+(-p*130)+'px) scale('+(1+p*.55)+')';
+    giant.style.opacity=String(1-clamp((p-.28)/.3));
+    cap1.style.opacity=String(1-clamp((p-.18)/.22));
+    cap1.style.transform='translateX(-50%) translateY('+(-p*70)+'px)';
+    var q=clamp((p-.55)/.25);
+    cap2.style.opacity=String(q*(1-clamp((p-.93)/.07)));
+    cap2.style.transform='translateX(-50%) translateY('+((1-q)*44)+'px)';
+    cue.style.opacity=String(1-clamp(p/.12));
+    paras.forEach(function(el){
+      var b=el.parentElement.getBoundingClientRect();
+      var t=clamp((innerHeight-b.top)/(innerHeight+b.height));
+      el.style.transform='translateY('+(-(t-.5)*44)+'px)';
+    });
+  }
+  bar.style.width=(p*100)+'%';
+  phase.textContent=p<.34?'01 — THE ENTRANCE':p<.72?'02 — WALKING IN':'03 — INSIDE THE HOME';
+}
+var ticking=false;
+addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){tick();ticking=false})}},{passive:true});
+addEventListener('resize',tick);tick();
+
+/* reveal */
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+$$('.reveal').forEach(function(el){io.observe(el)});
+
+/* palettes */
+var PALETTES=[
+ {name:'Marble & Brass',accent:'#c9a15a',sw:['#e9e2d4','#c9a15a','#8a6b42','#2b2118'],filter:'none',text:'Safed marble, sunehri brass aur garam roshni. Commander City ki sab se zyada maangi jaane wali shaan — drawing room ke liye perfect.',cap:'<b>Marble & Brass</b> — safed pathar, sunehri chamak.'},
+ {name:'Walnut Noir',accent:'#9a5b33',sw:['#3a2417','#6b4226','#c9a15a','#120d09'],filter:'brightness(.82) saturate(1.15) sepia(.25)',text:'Gehra walnut, kaala marble aur moody lighting. Bedroom aur home-office ke liye — raat ko hotel, din ko sukoon.',cap:'<b>Walnut Noir</b> — gehra, garam, pur-sukoon.'},
+ {name:'Ivory Calm',accent:'#d8c9a8',sw:['#f2ead9','#d8c9a8','#a8b09a','#5c6650'],filter:'brightness(1.12) saturate(.72)',text:'Halki ivory deewarein, naram kapra aur hara bhara touch. Chhote flats ko bara aur roshan mehsoos karane wala palette.',cap:'<b>Ivory Calm</b> — halka, roshan, saans leta hua.'}
+];
+var palBox=$('#palettes'),styleSel=$('#styleSel');
+PALETTES.forEach(function(p,i){
+  var b=document.createElement('button');b.type='button';if(i===0)b.className='on';
+  b.innerHTML='<span class="sw">'+p.sw.map(function(c){return '<i style="background:'+c+'"></i>'}).join('')+'</span><b>'+p.name+'</b>';
+  b.onclick=function(){setPalette(i)};
+  palBox.appendChild(b);
+  var o=document.createElement('option');o.textContent=p.name;styleSel.appendChild(o);
+});
+function setPalette(i){
+  var p=PALETTES[i];
+  document.documentElement.style.setProperty('--accent',p.accent);
+  $$('#palettes button').forEach(function(b,j){b.classList.toggle('on',j===i)});
+  $('#palText').textContent=p.text;
+  $('#palCap').innerHTML=p.cap;
+  $('#palImg').style.filter=p.filter;
+  styleSel.selectedIndex=i;
+}
+setPalette(0);
+styleSel.onchange=function(){setPalette(styleSel.selectedIndex)};
+
+/* portfolio */
+var PROJECTS=[
+ {t:'The Marble Lounge',c:'Living',img:'__IMG0__',pos:'center'},
+ {t:'Golden Hour Bedroom',c:'Bedroom',img:'__IMG1__',pos:'center'},
+ {t:'Island & Brass Kitchen',c:'Kitchen',img:'__IMG2__',pos:'center'},
+ {t:'Stone Tub Bath',c:'Bath',img:'__IMG3__',pos:'center'},
+ {t:'Drawing Room, Warm',c:'Living',img:'__IMG4__',pos:'center'},
+ {t:'Sofa & Sconces',c:'Living',img:'__IMG0__',pos:'left center'},
+ {t:'Cove-Lit Suite',c:'Bedroom',img:'__IMG1__',pos:'left center'},
+ {t:'Pendant Light Kitchen',c:'Kitchen',img:'__IMG2__',pos:'right center'},
+ {t:'Veined Marble Bath',c:'Bath',img:'__IMG3__',pos:'center top'}
+];
+var cats=['All','Living','Bedroom','Kitchen','Bath'],fBox=$('#filters'),grid=$('#grid');
+cats.forEach(function(c,i){
+  var b=document.createElement('button');b.textContent=c;if(i===0)b.className='on';
+  b.onclick=function(){
+    $$('#filters button').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    $$('.card').forEach(function(card){card.classList.toggle('hide',c!=='All'&&card.dataset.cat!==c)});
+  };
+  fBox.appendChild(b);
+});
+PROJECTS.forEach(function(p){
+  var card=document.createElement('button');card.className='card';card.dataset.cat=p.c;card.type='button';
+  card.innerHTML='<img src="'+p.img+'" alt="'+p.t+'" loading="lazy" style="object-position:'+p.pos+'"><figcaption><span>'+p.c.toUpperCase()+' · CONCEPT</span><b>'+p.t+'</b></figcaption>';
+  card.onclick=function(){
+    var map={Living:'Living Room',Bedroom:'Bedroom',Kitchen:'Kitchen',Bath:'Bathroom'};
+    $('#roomSel').value=map[p.c];
+    document.getElementById('enquire').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  };
+  grid.appendChild(card);
+});
+
+/* packages */
+var PACKS=[
+ {n:'Design Consultation',p:'Rs 25,000',u:'demo · one visit',hot:false,items:['Site visit & measurements','Moodboard + palette','Budget estimate','Material guidance']},
+ {n:'One Room Makeover',p:'Rs 4.5 lakh se',u:'demo · per room',hot:true,items:['3D design of the room','Furniture & lighting plan','Marble / wood / paint work','Styling & handover']},
+ {n:'Full Home Interior',p:'Rs 18 lakh se',u:'demo · complete home',hot:false,items:['Har kamra, ek hi theme','Kitchen + baths included','Custom wardrobes & units','Turnkey handover']}
+];
+var packBox=$('#packs'),packSel=$('#packSel');
+PACKS.forEach(function(p,i){
+  var d=document.createElement('div');d.className='pack reveal'+(p.hot?' hot':'');
+  d.innerHTML='<h3>'+p.n+'</h3><div class="price">'+p.p+'</div><small>'+p.u+'</small><ul>'+p.items.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul><button type="button">Choose '+p.n+'</button>';
+  d.querySelector('button').onclick=function(){
+    packSel.selectedIndex=i;
+    document.getElementById('enquire').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  };
+  packBox.appendChild(d);io.observe(d);
+  var o=document.createElement('option');o.textContent=p.n+' ('+p.p+')';packSel.appendChild(o);
+});
+
+/* room picks */
+$$('.pick').forEach(function(b){
+  b.onclick=function(){
+    $$('.pick').forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+    $('#roomSel').value=b.dataset.room;
+    document.getElementById('enquire').scrollIntoView({behavior:reduced?'auto':'smooth'});
+  };
+});
+
+/* demo enquiry */
+var brief='';
+$('#form').addEventListener('submit',function(e){
+  e.preventDefault();
+  var f=new FormData(e.target);
+  brief='COMMANDER INTERIORS — Demo Enquiry\n'
+    +'Name: '+f.get('name')+'\n'
+    +(f.get('phone')?'Phone: '+f.get('phone')+'\n':'')
+    +'Home: '+f.get('home')+'\n'
+    +'Room: '+f.get('room')+'\n'
+    +'Style: '+f.get('style')+'\n'
+    +'Package: '+f.get('pack')+'\n'
+    +'Budget: '+f.get('budget')+'\n'
+    +(f.get('msg')?'Notes: '+f.get('msg')+'\n':'')
+    +'\n(Demo brief — created on the concept site, nothing was sent.)';
+  var r=$('#result');r.textContent=brief;r.classList.add('show');
+  $('#copyBtn').hidden=false;
+  r.scrollIntoView({behavior:reduced?'auto':'smooth',block:'nearest'});
+});
+$('#copyBtn').onclick=function(){
+  var btn=this;
+  function done(){btn.textContent='Copied ✓';setTimeout(function(){btn.textContent='Copy brief'},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(brief).then(done).catch(done)}
+  else{var t=document.createElement('textarea');t.value=brief;document.body.appendChild(t);t.select();try{document.execCommand('copy')}catch(e){}t.remove();done()}
+};
+</script>
+<script src="imgs0.js"></script><script>(function(){function fix(){document.querySelectorAll('img').forEach(function(im){var s=im.getAttribute('src')||'';var m=s.match(/__IMG(\d+)__/);if(m&&window.__IMGS[m[1]])im.src=window.__IMGS[m[1]];});document.querySelectorAll('[style]').forEach(function(el){var st=el.getAttribute('style');if(st&&st.indexOf('__IMG')>-1)el.setAttribute('style',st.replace(/__IMG(\d+)__/g,function(_,n){return window.__IMGS[n]||'';}));});}document.addEventListener('DOMContentLoaded',fix);setInterval(fix,800);})();</script></body>
+</html>
